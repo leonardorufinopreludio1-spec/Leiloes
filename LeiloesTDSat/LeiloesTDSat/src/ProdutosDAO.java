@@ -62,7 +62,24 @@ public class ProdutosDAO {
          return listagem;
     }
     
-    
+    public boolean venderProduto(int id){
+        conn = new conectaDAO().connectDB();
+        
+        try{
+            String sql = "UPDATE produtos SET status = ?" + "WHERE id = ? AND status = ?";
+            
+            prep = conn.prepareStatement(sql);
+            prep.setString(1, "Vendido");
+            prep.setInt(2, id);
+            prep.setString(3, "A Venda");
+            
+            return prep.executeUpdate()>0;
+                    
+        }catch(SQLException ex) {
+            System.out.println("Erro:" + ex.getMessage());
+        }
+        return false;
+    }
     
         
 }

@@ -81,6 +81,36 @@ public class ProdutosDAO {
         return false;
     }
     
+   public ArrayList<ProdutosDTO>listarVendas(){
+       
+       ArrayList<ProdutosDTO> vendas = new ArrayList<>();
+       
+       conn = new conectaDAO().connectDB();
+       
+       try{
+           String sql = "SELECT * FROM produtos WHERE status = ?";
+           
+           prep = conn.prepareStatement(sql);
+           prep.setString(1, "Vendido");
+           
+           resultset = prep.executeQuery();
+           
+           while (resultset.next()){
+               
+               ProdutosDTO p = new ProdutosDTO();
+               
+               p.setId(resultset.getInt("id"));
+               p.setNome(resultset.getString("nome"));
+               p.setValor(resultset.getInt("valor"));
+               p.setStatus(resultset.getString("status"));
+               
+               vendas.add(p);
+           }
+       }catch(Exception e){
+           System.out.println("Erro ao buscar vendas:" + e.getMessage());
+       }
+       return vendas;
+   } 
         
 }
 
